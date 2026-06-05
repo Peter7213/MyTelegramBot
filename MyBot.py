@@ -25,7 +25,7 @@ class SetStage(StatesGroup):                             #Чтобы опред�
 
 @bot.message_handler(commands=['start'])
 def greetings(message):
-    bot.send_message(message.chat.id, f'Добрый день. Этот тестовый бот был создан для изучения слов'
+    bot.send_message(message.chat.id, f'Добрый день. Этот тестовый бот был создан для изучения слов '
                                       f'английского языка. Введите "/game" чтобы начать общение.')
 
 @bot.message_handler(commands=['game'])
@@ -33,12 +33,10 @@ def game_start(message):
     external_user_id = message.from_user.id
     internal_user_id = add_user(str(external_user_id))                                                   #Добавление пользователя в БД если не существует
     offered_words_list = pulling_words(str(internal_user_id))                                              #Связь с БД, получение списка слов
-
-    markup = types.ReplyKeyboardMarkup(row_width=2)
     target_word = random.choice(offered_words_list)
-
     word_russian, word_example = target_word_translation(target_word)
 
+    markup = types.ReplyKeyboardMarkup(row_width=2)
     words_buttons = [types.KeyboardButton(word) for word in offered_words_list]
     add_word_button = types.KeyboardButton("Добавить слово")
     delete_button = types.KeyboardButton("Удалить слово")

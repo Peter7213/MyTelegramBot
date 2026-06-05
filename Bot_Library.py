@@ -32,7 +32,7 @@ def add_user(external_user_id):                                      #Созда
     else:
         q = session.query(User).filter(User.external_user_id == external_user_id).first()
         internal_user_id = q.internal_user_id
-        return internal_user_id
+    return internal_user_id
 
 
 def add_word_system(words_dict):                     #Добавление слов в таблицу системой
